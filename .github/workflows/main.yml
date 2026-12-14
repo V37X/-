@@ -1,0 +1,21 @@
+name: Build QuestKeyboard APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Unzip and Build APK
+        run: |
+          mkdir -p project
+          unzip -q QuestKeyboard.zip -d project
+          cd project/QuestKeyboard
+          gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuestKeyboard-APK
+          path: project/QuestKeyboard/app/build/outputs/apk/debug/*.apk
